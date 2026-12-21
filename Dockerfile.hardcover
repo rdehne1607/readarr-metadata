@@ -1,0 +1,9 @@
+FROM docker.io/library/alpine:3.23
+RUN apk add --no-cache ca-certificates
+COPY rghc /usr/local/bin/rghc
+COPY source.tar.gz /usr/share/doc/readarr-metadata/source.tar.gz
+LABEL org.opencontainers.image.source="https://github.com/rdehne1607/readarr-metadata"
+ENV PORT=8788
+USER 1000:1000
+EXPOSE 8788 8790
+ENTRYPOINT ["/usr/local/bin/rghc","serve"]
